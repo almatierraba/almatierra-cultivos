@@ -155,8 +155,8 @@
   },
   {
     "id": "brownies-de-chocolate",
-    "category": "bienestar",
-    "categoryLabel": "Bienestar",
+    "category": "cosas-ricas",
+    "categoryLabel": "Cosas ricas",
     "type": "Repostería",
     "name": "Brownies de chocolate",
     "searchTerms": "brownie brownies chocolate aromaticas humedo dulce reposteria comestible",
@@ -174,6 +174,39 @@
         "id": "unidad",
         "label": "Unidad",
         "price": 5000
+      }
+    ]
+  },
+  {
+    "id": "pasta-galletas-estilo-nutella",
+    "category": "cosas-ricas",
+    "categoryLabel": "Cosas ricas",
+    "type": "Pasta dulce",
+    "name": "Pasta de galletas estilo Nutella",
+    "searchTerms": "pasta dulce galletas chocolate leche nueces vainillín aromáticas vegana coco 10 cc 40 cc",
+    "description": "Hay sabores que nos llevan a una mesa compartida, a una merienda sin apuro y a ese instante en que alguien acerca algo rico para todos. Esta pasta dulce estilo Nutella combina leche, nueces, chocolate, vainillín y aromáticas en una mezcla cremosa, pensada para disfrutar y compartir. También cuenta con opción vegana elaborada con aceite de coco. Consultá por ventas mayoristas.",
+    "images": [
+      {
+        "src": "assets/products/pasta-galletas-estilo-nutella-1.jpeg",
+        "alt": "Frasco circular pequeño de pasta dulce estilo Nutella"
+      },
+      {
+        "src": "assets/products/pasta-galletas-estilo-nutella-2.jpeg",
+        "alt": "Frasco de 40 cc de pasta dulce estilo Nutella"
+      }
+    ],
+    "caption": "Pasta dulce estilo Nutella en dos presentaciones",
+    "variantGroupLabel": "Presentación",
+    "variants": [
+      {
+        "id": "10-cc",
+        "label": "Frasco circular · 10 cc",
+        "price": 10000
+      },
+      {
+        "id": "40-cc",
+        "label": "Frasco · 40 cc",
+        "price": 15000
       }
     ]
   },
@@ -740,119 +773,6 @@
         "id": "zafiro",
         "label": "Zafiro",
         "price": null
-      }
-    ]
-  },
-  {
-    "id": "prensa-rosin-club-press-710",
-    "category": "accesorios",
-    "categoryLabel": "Accesorios",
-    "type": "Prensa para Rosin",
-    "brand": "Club Press 710",
-    "name": "Prensa para Rosin Club Press 710 — 15 toneladas",
-    "searchTerms": "prensa rosin club press 710 15 toneladas 220v uso mínimo",
-    "description": "Prensa para extracciones estilo Rosin Club Press 710, de 15 toneladas. Uso mínimo, prácticamente sin uso. Cuenta con placas de aluminio, control digital de temperatura y accionamiento manual de la presión.",
-    "specs": [
-      {
-        "label": "Fuerza de presión",
-        "value": "15 toneladas"
-      },
-      {
-        "label": "Voltaje",
-        "value": "220 V"
-      },
-      {
-        "label": "Ancho total",
-        "value": "30 cm"
-      },
-      {
-        "label": "Medidas",
-        "value": "44 × 34 × 13 cm"
-      },
-      {
-        "label": "Peso",
-        "value": "30 kg"
-      },
-      {
-        "label": "Placas de aluminio",
-        "value": "10 × 15 × 4 cm"
-      },
-      {
-        "label": "Control de temperatura",
-        "value": "Digital"
-      },
-      {
-        "label": "Control de presión",
-        "value": "Manual"
-      },
-      {
-        "label": "Resistencia",
-        "value": "150 W"
-      },
-      {
-        "label": "Aislantes de calor",
-        "value": "Teflón"
-      }
-    ],
-    "images": [
-      {
-        "src": "assets/products/club-press-710-1.png",
-        "alt": "Vista frontal completa de la prensa para Rosin Club Press 710",
-        "frame": [
-          135,
-          570,
-          820,
-          890
-        ]
-      },
-      {
-        "src": "assets/products/club-press-710-2.png",
-        "alt": "Detalle del manómetro de presión de la prensa para Rosin Club Press 710",
-        "frame": [
-          35,
-          75,
-          1010,
-          1770
-        ]
-      },
-      {
-        "src": "assets/products/club-press-710-3.png",
-        "alt": "Detalle de la marca Club Press 710 de la prensa para Rosin Club Press 710",
-        "frame": [
-          0,
-          465,
-          1080,
-          990
-        ]
-      },
-      {
-        "src": "assets/products/club-press-710-4.png",
-        "alt": "Vista lateral de la prensa de la prensa para Rosin Club Press 710",
-        "frame": [
-          85,
-          260,
-          900,
-          1390
-        ]
-      },
-      {
-        "src": "assets/products/club-press-710-5.png",
-        "alt": "Vista frontal de las placas y los controles de la prensa para Rosin Club Press 710",
-        "frame": [
-          50,
-          495,
-          990,
-          1060
-        ]
-      }
-    ],
-    "caption": "Cinco vistas de la prensa Club Press 710",
-    "variantGroupLabel": "Presentación",
-    "variants": [
-      {
-        "id": "unidad",
-        "label": "Unidad",
-        "price": 500000
       }
     ]
   }
