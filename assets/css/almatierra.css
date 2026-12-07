@@ -262,7 +262,10 @@ h1 {
   min-width: 0;
   padding: var(--space-7) clamp(28px, 4vw, 64px);
   color: var(--ink);
-  background: var(--brand-light);
+  background-color: var(--brand-light);
+  background-image: linear-gradient(rgba(255, 255, 255, .18), rgba(255, 255, 255, .18)), url("../papel-arrugado-fondo.jpg");
+  background-size: cover;
+  background-position: center;
   border-left: 1px solid var(--ink);
 }
 

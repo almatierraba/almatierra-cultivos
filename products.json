@@ -102,7 +102,7 @@
     "categoryLabel": "Bienestar",
     "type": "Cuidado tópico",
     "name": "Pomada",
-    "searchTerms": "pomada cbd jarilla dolores contracturas afecciones cutáneas 60 120 cc",
+    "searchTerms": "pomada cbd jarilla dolores contracturas afecciones cutáneas 30 60 120 cc",
     "description": "Pomada para dolores, contracturas y afecciones cutáneas, elaborada con aceite de CBD y jarilla mendocina.",
     "images": [
       {
@@ -114,14 +114,19 @@
     "variantGroupLabel": "Presentación",
     "variants": [
       {
+        "id": "30-cc",
+        "label": "30 cc",
+        "price": 15000
+      },
+      {
         "id": "60-cc",
         "label": "60 cc",
-        "price": 8000
+        "price": 28000
       },
       {
         "id": "120-cc",
         "label": "120 cc",
-        "price": 15000
+        "price": 40000
       }
     ]
   },
