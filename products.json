@@ -97,7 +97,7 @@
       {
         "id": "50-cc",
         "label": "50 cc",
-        "price": 79000
+        "price": 80000
       },
       {
         "id": "100-cc",
@@ -142,6 +142,97 @@
         "id": "100-cc",
         "label": "100 cc",
         "price": 180000
+      }
+    ]
+  },
+  {
+    "id": "combo-prueba",
+    "name": "Combo Prueba",
+    "searchTerms": "combo prueba óleo estándar concentrado extra concentrado cbd 15 cc promocion oferta",
+    "description": "Una forma de probar las tres presentaciones: incluye Óleo estándar CBD de 15 cc, Óleo concentrado CBD de 15 cc y Óleo extra concentrado CBD de 15 cc.",
+    "images": [
+      {
+        "src": "assets/products/oleo-estandar-cbd.png",
+        "alt": "Óleo estándar CBD de 15 cc incluido en el Combo Prueba"
+      },
+      {
+        "src": "assets/products/oleo-concentrado-cbd.png",
+        "alt": "Óleo concentrado CBD de 15 cc incluido en el Combo Prueba"
+      },
+      {
+        "src": "assets/products/oleo-extra-concentrado-cbd.png",
+        "alt": "Óleo extra concentrado CBD de 15 cc incluido en el Combo Prueba"
+      }
+    ],
+    "category": "combos-oportunidades",
+    "categoryLabel": "Combos de oportunidades",
+    "type": "Combo CBD",
+    "caption": "Combo Prueba",
+    "variantGroupLabel": "Promoción",
+    "variants": [
+      {
+        "id": "combo",
+        "label": "Combo",
+        "price": 77000,
+        "originalPrice": 81000
+      }
+    ]
+  },
+  {
+    "id": "combo-concentrados",
+    "name": "Combo Concentrados",
+    "searchTerms": "combo concentrados óleo concentrado extra concentrado cbd 30 cc promocion oferta",
+    "description": "Dos concentraciones para elegir: incluye Óleo concentrado CBD de 30 cc y Óleo extra concentrado CBD de 30 cc.",
+    "images": [
+      {
+        "src": "assets/products/oleo-concentrado-cbd.png",
+        "alt": "Óleo concentrado CBD de 30 cc incluido en el Combo Concentrados"
+      },
+      {
+        "src": "assets/products/oleo-extra-concentrado-cbd.png",
+        "alt": "Óleo extra concentrado CBD de 30 cc incluido en el Combo Concentrados"
+      }
+    ],
+    "category": "combos-oportunidades",
+    "categoryLabel": "Combos de oportunidades",
+    "type": "Combo CBD",
+    "caption": "Combo Concentrados",
+    "variantGroupLabel": "Promoción",
+    "variants": [
+      {
+        "id": "combo",
+        "label": "Combo",
+        "price": 115000,
+        "originalPrice": 121000
+      }
+    ]
+  },
+  {
+    "id": "combo-ahorro-grande",
+    "name": "Combo Ahorro grande",
+    "searchTerms": "combo ahorro grande óleo concentrado extra concentrado cbd 50 cc promocion oferta",
+    "description": "Incluye Óleo concentrado CBD de 50 cc y Óleo extra concentrado CBD de 50 cc.",
+    "images": [
+      {
+        "src": "assets/products/oleo-concentrado-cbd.png",
+        "alt": "Óleo concentrado CBD de 50 cc incluido en el Combo Ahorro grande"
+      },
+      {
+        "src": "assets/products/oleo-extra-concentrado-cbd.png",
+        "alt": "Óleo extra concentrado CBD de 50 cc incluido en el Combo Ahorro grande"
+      }
+    ],
+    "category": "combos-oportunidades",
+    "categoryLabel": "Combos de oportunidades",
+    "type": "Combo CBD",
+    "caption": "Combo Ahorro grande",
+    "variantGroupLabel": "Promoción",
+    "variants": [
+      {
+        "id": "combo",
+        "label": "Combo",
+        "price": 175000,
+        "originalPrice": 184000
       }
     ]
   },

@@ -561,6 +561,13 @@ h1 {
 
 .variant-price.is-quote { color: var(--muted); }
 
+.variant-original-price {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
 .variant-control {
   display: flex;
   flex: 0 0 auto;
