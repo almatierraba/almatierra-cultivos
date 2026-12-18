@@ -133,6 +133,12 @@
       price.classList.add('is-quote');
       price.title = labels.quoteNote;
     } else {
+      if (variant.originalPrice != null) {
+        const original = document.createElement('del');
+        original.className = 'variant-original-price';
+        original.textContent = formatCurrency(variant.originalPrice);
+        price.before(original);
+      }
       price.textContent = formatCurrency(variant.price);
     }
 
