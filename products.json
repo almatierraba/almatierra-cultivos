@@ -29,13 +29,52 @@
     ]
   },
   {
+    "id": "oleo-estandar-cbd",
+    "category": "bienestar",
+    "categoryLabel": "Bienestar",
+    "type": "CBD",
+    "name": "Óleo estándar CBD",
+    "searchTerms": "óleo estándar standart cbd aceite bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
+    "description": "Óleo de CBD en una presentación práctica para acompañar tu rutina de bienestar. Consultar por pedidos mayoristas.",
+    "images": [
+      {
+        "src": "assets/products/oleo-estandar-cbd.png",
+        "alt": "Frasco gotero de aceite Almatierra Cultivos de 15 cc"
+      }
+    ],
+    "caption": "Óleo estándar de CBD",
+    "variantGroupLabel": "Presentación",
+    "variants": [
+      {
+        "id": "15-cc",
+        "label": "15 cc",
+        "price": 18000
+      },
+      {
+        "id": "30-cc",
+        "label": "30 cc",
+        "price": 34000
+      },
+      {
+        "id": "50-cc",
+        "label": "50 cc",
+        "price": 52000
+      },
+      {
+        "id": "100-cc",
+        "label": "100 cc",
+        "price": 90000
+      }
+    ]
+  },
+  {
     "id": "oleo-concentrado-cbd",
     "category": "bienestar",
     "categoryLabel": "Bienestar",
     "type": "CBD",
     "name": "Óleo concentrado CBD",
     "searchTerms": "óleo aceite concentrado cbd bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
-    "description": "Óleo formulado para acompañar rutinas de cuidado y bienestar.",
+    "description": "Óleo formulado para acompañar rutinas de cuidado y bienestar. Consultar por pedidos mayoristas.",
     "images": [
       {
         "src": "assets/products/oleo-concentrado-cbd.png",
@@ -48,22 +87,22 @@
       {
         "id": "15-cc",
         "label": "15 cc",
-        "price": 37000
+        "price": 27000
       },
       {
         "id": "30-cc",
         "label": "30 cc",
-        "price": 56500
+        "price": 52000
       },
       {
         "id": "50-cc",
         "label": "50 cc",
-        "price": 88000
+        "price": 79000
       },
       {
         "id": "100-cc",
         "label": "100 cc",
-        "price": 185000
+        "price": 135000
       }
     ]
   },
@@ -74,7 +113,7 @@
     "type": "CBD",
     "name": "Óleo extra concentrado CBD",
     "searchTerms": "óleo aceite extra concentrado cbd bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
-    "description": "Óleo de mayor concentración formulado para acompañar rutinas de cuidado y bienestar.",
+    "description": "Óleo de mayor concentración formulado para acompañar rutinas de cuidado y bienestar. Consultar por pedidos mayoristas.",
     "images": [
       {
         "src": "assets/products/oleo-extra-concentrado-cbd.png",
@@ -87,22 +126,22 @@
       {
         "id": "15-cc",
         "label": "15 cc",
-        "price": 37500
+        "price": 36000
       },
       {
         "id": "30-cc",
         "label": "30 cc",
-        "price": 63000
+        "price": 69000
       },
       {
         "id": "50-cc",
         "label": "50 cc",
-        "price": 98000
+        "price": 105000
       },
       {
         "id": "100-cc",
         "label": "100 cc",
-        "price": 190000
+        "price": 180000
       }
     ]
   },
