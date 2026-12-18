@@ -34,7 +34,7 @@
     "categoryLabel": "Bienestar",
     "type": "Óleo",
     "name": "Óleo estándar CBD",
-    "searchTerms": "óleo estándar aceite bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
+    "searchTerms": "óleo estándar standart aceite bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
     "description": "Óleo en una presentación práctica para acompañar tu rutina de bienestar. Consultar por pedidos mayoristas.",
     "images": [
       {
@@ -148,8 +148,8 @@
   {
     "id": "combo-prueba",
     "name": "Combo Prueba",
-    "searchTerms": "combo prueba óleo estándar concentrado extra concentrado 15 cc promoción oferta",
-    "description": "Una forma de probar tres presentaciones: incluye óleo estándar de 15 cc, óleo concentrado de 15 cc y óleo extra concentrado de 15 cc.",
+    "searchTerms": "combo prueba óleo estándar concentrado extra concentrado 15 cc promocion oferta",
+    "description": "Una forma de probar las tres presentaciones: incluye Óleo estándar de 15 cc, Óleo concentrado de 15 cc y Óleo extra concentrado de 15 cc.",
     "images": [
       {
         "src": "assets/products/oleo-estandar-cbd.png",
@@ -165,8 +165,8 @@
       }
     ],
     "category": "combos-oportunidades",
-    "categoryLabel": "Combos de oportunidades",
-    "type": "Combo de óleos",
+    "categoryLabel": "Combos",
+    "type": "Combo",
     "caption": "Combo Prueba",
     "variantGroupLabel": "Promoción",
     "variants": [
@@ -181,8 +181,8 @@
   {
     "id": "combo-concentrados",
     "name": "Combo Concentrados",
-    "searchTerms": "combo concentrados óleo concentrado extra concentrado 30 cc promoción oferta",
-    "description": "Dos concentraciones para elegir: incluye óleo concentrado de 30 cc y óleo extra concentrado de 30 cc.",
+    "searchTerms": "combo concentrados óleo concentrado extra concentrado 30 cc promocion oferta",
+    "description": "Dos concentraciones para elegir: incluye Óleo concentrado de 30 cc y Óleo extra concentrado de 30 cc.",
     "images": [
       {
         "src": "assets/products/oleo-concentrado-cbd.png",
@@ -194,8 +194,8 @@
       }
     ],
     "category": "combos-oportunidades",
-    "categoryLabel": "Combos de oportunidades",
-    "type": "Combo de óleos",
+    "categoryLabel": "Combos",
+    "type": "Combo",
     "caption": "Combo Concentrados",
     "variantGroupLabel": "Promoción",
     "variants": [
@@ -210,8 +210,8 @@
   {
     "id": "combo-ahorro-grande",
     "name": "Combo Ahorro grande",
-    "searchTerms": "combo ahorro grande óleo concentrado extra concentrado 50 cc promoción oferta",
-    "description": "Incluye óleo concentrado de 50 cc y óleo extra concentrado de 50 cc.",
+    "searchTerms": "combo ahorro grande óleo concentrado extra concentrado 50 cc promocion oferta",
+    "description": "Incluye Óleo concentrado de 50 cc y Óleo extra concentrado de 50 cc.",
     "images": [
       {
         "src": "assets/products/oleo-concentrado-cbd.png",
@@ -223,8 +223,8 @@
       }
     ],
     "category": "combos-oportunidades",
-    "categoryLabel": "Combos de oportunidades",
-    "type": "Combo de óleos",
+    "categoryLabel": "Combos",
+    "type": "Combo",
     "caption": "Combo Ahorro grande",
     "variantGroupLabel": "Promoción",
     "variants": [
@@ -233,6 +233,64 @@
         "label": "Combo",
         "price": 175000,
         "originalPrice": 184000
+      }
+    ]
+  },
+  {
+    "id": "combo-concentrado-pomada",
+    "name": "Concentrado + pomada",
+    "searchTerms": "combo concentrado pomada 30 cc 60 cc promoción",
+    "description": "Un dúo para acompañar tu rutina: incluye óleo concentrado de 30 cc y pomada de 60 cc.",
+    "images": [
+      {
+        "src": "assets/products/oleo-concentrado-cbd.png",
+        "alt": "Óleo concentrado de 30 cc incluido en el combo"
+      },
+      {
+        "src": "assets/products/pomada.png",
+        "alt": "Pomada de 60 cc incluida en el combo"
+      }
+    ],
+    "category": "combos-oportunidades",
+    "categoryLabel": "Combos",
+    "type": "Combo con pomada",
+    "caption": "Concentrado + pomada",
+    "variantGroupLabel": "Promoción",
+    "variants": [
+      {
+        "id": "combo",
+        "label": "Combo",
+        "price": 76000,
+        "originalPrice": 80000
+      }
+    ]
+  },
+  {
+    "id": "combo-extra-concentrado-pomada-grande",
+    "name": "Extra concentrado + pomada grande",
+    "searchTerms": "combo extra concentrado pomada grande 50 cc 120 cc promoción",
+    "description": "Una combinación completa que reúne óleo extra concentrado de 50 cc y pomada grande de 120 cc.",
+    "images": [
+      {
+        "src": "assets/products/oleo-extra-concentrado-cbd.png",
+        "alt": "Óleo extra concentrado de 50 cc incluido en el combo"
+      },
+      {
+        "src": "assets/products/pomada.png",
+        "alt": "Pomada de 120 cc incluida en el combo"
+      }
+    ],
+    "category": "combos-oportunidades",
+    "categoryLabel": "Combos",
+    "type": "Combo con pomada",
+    "caption": "Extra concentrado + pomada grande",
+    "variantGroupLabel": "Promoción",
+    "variants": [
+      {
+        "id": "combo",
+        "label": "Combo",
+        "price": 138000,
+        "originalPrice": 145000
       }
     ]
   },
