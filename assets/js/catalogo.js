@@ -11,7 +11,8 @@
   /* ---------- datos ---------- */
 
   const loadJson = async (path) => {
-    const response = await fetch(path);
+    const requestUrl = path === 'products.json' ? `${path}?v=${Date.now()}` : path;
+    const response = await fetch(requestUrl, { cache: 'no-store' });
     if (!response.ok) throw new Error(`No se pudo cargar ${path}.`);
     return response.json();
   };
