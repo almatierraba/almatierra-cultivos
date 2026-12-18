@@ -478,6 +478,11 @@ h1 {
   background: var(--surface);
 }
 
+.product-card[data-product-id="oleo-estandar-cbd"] .product-media img {
+  width: 88%;
+  height: 88%;
+}
+
 .product-media figcaption {
   position: absolute;
   width: 1px;
