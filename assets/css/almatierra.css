@@ -478,6 +478,21 @@ h1 {
   background: var(--surface);
 }
 
+.product-combo-images {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--combo-image-count), minmax(0, 1fr));
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2);
+}
+
+.product-combo-images img {
+  width: 100%;
+  height: 100%;
+}
+
 .product-card[data-product-id="oleo-estandar-cbd"] .product-media img {
   width: 88%;
   height: 88%;

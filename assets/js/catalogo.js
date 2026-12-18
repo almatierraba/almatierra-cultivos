@@ -245,8 +245,18 @@
       product.availability?.detail,
     ].filter(Boolean).join(' ');
 
-    const image = buildProductImage(cover);
-    media.insertBefore(image, media.lastElementChild);
+    if (product.category === 'combos-oportunidades' && product.images.length > 1) {
+      const comboImages = document.createElement('div');
+      comboImages.className = 'product-combo-images';
+      comboImages.style.setProperty('--combo-image-count', product.images.length);
+      product.images.forEach((photo, index) => {
+        comboImages.append(buildProductImage(photo, index === 0));
+      });
+      media.insertBefore(comboImages, media.lastElementChild);
+    } else {
+      const image = buildProductImage(cover);
+      media.insertBefore(image, media.lastElementChild);
+    }
     media.querySelector('figcaption').textContent = product.caption || product.name;
 
     card.querySelector('.product-meta').textContent = product.brand
