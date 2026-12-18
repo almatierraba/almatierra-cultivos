@@ -32,17 +32,17 @@
     "id": "oleo-estandar-cbd",
     "category": "bienestar",
     "categoryLabel": "Bienestar",
-    "type": "CBD",
+    "type": "Óleo",
     "name": "Óleo estándar CBD",
-    "searchTerms": "óleo estándar standart cbd aceite bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
-    "description": "Óleo de CBD en una presentación práctica para acompañar tu rutina de bienestar. Consultar por pedidos mayoristas.",
+    "searchTerms": "óleo estándar standart aceite bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
+    "description": "Óleo en una presentación práctica para acompañar tu rutina de bienestar. Consultar por pedidos mayoristas.",
     "images": [
       {
         "src": "assets/products/oleo-estandar-cbd.png",
         "alt": "Frasco gotero de aceite Almatierra Cultivos de 15 cc"
       }
     ],
-    "caption": "Óleo estándar de CBD",
+    "caption": "Óleo estándar",
     "variantGroupLabel": "Presentación",
     "variants": [
       {
@@ -71,17 +71,17 @@
     "id": "oleo-concentrado-cbd",
     "category": "bienestar",
     "categoryLabel": "Bienestar",
-    "type": "CBD",
+    "type": "Óleo",
     "name": "Óleo concentrado CBD",
-    "searchTerms": "óleo aceite concentrado cbd bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
+    "searchTerms": "óleo aceite concentrado bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
     "description": "Óleo formulado para acompañar rutinas de cuidado y bienestar. Consultar por pedidos mayoristas.",
     "images": [
       {
         "src": "assets/products/oleo-concentrado-cbd.png",
-        "alt": "Frasco de óleo concentrado de CBD"
+        "alt": "Frasco de óleo concentrado"
       }
     ],
-    "caption": "Óleo concentrado de CBD",
+    "caption": "Óleo concentrado",
     "variantGroupLabel": "Presentación",
     "variants": [
       {
@@ -110,17 +110,17 @@
     "id": "oleo-extra-concentrado-cbd",
     "category": "bienestar",
     "categoryLabel": "Bienestar",
-    "type": "CBD",
+    "type": "Óleo",
     "name": "Óleo extra concentrado CBD",
-    "searchTerms": "óleo aceite extra concentrado cbd bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
+    "searchTerms": "óleo aceite extra concentrado bienestar cuidado 15 cc 30 cc 50 cc 100 cc",
     "description": "Óleo de mayor concentración formulado para acompañar rutinas de cuidado y bienestar. Consultar por pedidos mayoristas.",
     "images": [
       {
         "src": "assets/products/oleo-extra-concentrado-cbd.png",
-        "alt": "Frasco de óleo extra concentrado de CBD"
+        "alt": "Frasco de óleo extra concentrado"
       }
     ],
-    "caption": "Óleo extra concentrado de CBD",
+    "caption": "Óleo extra concentrado",
     "variantGroupLabel": "Presentación",
     "variants": [
       {
@@ -148,25 +148,25 @@
   {
     "id": "combo-prueba",
     "name": "Combo Prueba",
-    "searchTerms": "combo prueba óleo estándar concentrado extra concentrado cbd 15 cc promocion oferta",
-    "description": "Una forma de probar las tres presentaciones: incluye Óleo estándar CBD de 15 cc, Óleo concentrado CBD de 15 cc y Óleo extra concentrado CBD de 15 cc.",
+    "searchTerms": "combo prueba óleo estándar concentrado extra concentrado 15 cc promocion oferta",
+    "description": "Una forma de probar las tres presentaciones: incluye Óleo estándar de 15 cc, Óleo concentrado de 15 cc y Óleo extra concentrado de 15 cc.",
     "images": [
       {
         "src": "assets/products/oleo-estandar-cbd.png",
-        "alt": "Óleo estándar CBD de 15 cc incluido en el Combo Prueba"
+        "alt": "Óleo estándar de 15 cc incluido en el Combo Prueba"
       },
       {
         "src": "assets/products/oleo-concentrado-cbd.png",
-        "alt": "Óleo concentrado CBD de 15 cc incluido en el Combo Prueba"
+        "alt": "Óleo concentrado de 15 cc incluido en el Combo Prueba"
       },
       {
         "src": "assets/products/oleo-extra-concentrado-cbd.png",
-        "alt": "Óleo extra concentrado CBD de 15 cc incluido en el Combo Prueba"
+        "alt": "Óleo extra concentrado de 15 cc incluido en el Combo Prueba"
       }
     ],
     "category": "combos-oportunidades",
     "categoryLabel": "Combos",
-    "type": "Combo CBD",
+    "type": "Combo",
     "caption": "Combo Prueba",
     "variantGroupLabel": "Promoción",
     "variants": [
@@ -181,21 +181,21 @@
   {
     "id": "combo-concentrados",
     "name": "Combo Concentrados",
-    "searchTerms": "combo concentrados óleo concentrado extra concentrado cbd 30 cc promocion oferta",
-    "description": "Dos concentraciones para elegir: incluye Óleo concentrado CBD de 30 cc y Óleo extra concentrado CBD de 30 cc.",
+    "searchTerms": "combo concentrados óleo concentrado extra concentrado 30 cc promocion oferta",
+    "description": "Dos concentraciones para elegir: incluye Óleo concentrado de 30 cc y Óleo extra concentrado de 30 cc.",
     "images": [
       {
         "src": "assets/products/oleo-concentrado-cbd.png",
-        "alt": "Óleo concentrado CBD de 30 cc incluido en el Combo Concentrados"
+        "alt": "Óleo concentrado de 30 cc incluido en el Combo Concentrados"
       },
       {
         "src": "assets/products/oleo-extra-concentrado-cbd.png",
-        "alt": "Óleo extra concentrado CBD de 30 cc incluido en el Combo Concentrados"
+        "alt": "Óleo extra concentrado de 30 cc incluido en el Combo Concentrados"
       }
     ],
     "category": "combos-oportunidades",
     "categoryLabel": "Combos",
-    "type": "Combo CBD",
+    "type": "Combo",
     "caption": "Combo Concentrados",
     "variantGroupLabel": "Promoción",
     "variants": [
@@ -210,21 +210,21 @@
   {
     "id": "combo-ahorro-grande",
     "name": "Combo Ahorro grande",
-    "searchTerms": "combo ahorro grande óleo concentrado extra concentrado cbd 50 cc promocion oferta",
-    "description": "Incluye Óleo concentrado CBD de 50 cc y Óleo extra concentrado CBD de 50 cc.",
+    "searchTerms": "combo ahorro grande óleo concentrado extra concentrado 50 cc promocion oferta",
+    "description": "Incluye Óleo concentrado de 50 cc y Óleo extra concentrado de 50 cc.",
     "images": [
       {
         "src": "assets/products/oleo-concentrado-cbd.png",
-        "alt": "Óleo concentrado CBD de 50 cc incluido en el Combo Ahorro grande"
+        "alt": "Óleo concentrado de 50 cc incluido en el Combo Ahorro grande"
       },
       {
         "src": "assets/products/oleo-extra-concentrado-cbd.png",
-        "alt": "Óleo extra concentrado CBD de 50 cc incluido en el Combo Ahorro grande"
+        "alt": "Óleo extra concentrado de 50 cc incluido en el Combo Ahorro grande"
       }
     ],
     "category": "combos-oportunidades",
     "categoryLabel": "Combos",
-    "type": "Combo CBD",
+    "type": "Combo",
     "caption": "Combo Ahorro grande",
     "variantGroupLabel": "Promoción",
     "variants": [
@@ -299,16 +299,16 @@
     "category": "bienestar",
     "categoryLabel": "Bienestar",
     "type": "Cuidado tópico",
-    "name": "Pomada",
-    "searchTerms": "pomada cbd jarilla dolores contracturas afecciones cutáneas 30 60 120 cc",
-    "description": "Pomada para dolores, contracturas y afecciones cutáneas, elaborada con aceite de CBD y jarilla mendocina.",
+    "name": "Pomada de CBD y jarilla",
+    "searchTerms": "pomada jarilla dolores contracturas afecciones cutáneas 30 60 120 cc",
+    "description": "Pomada para dolores, contracturas y afecciones cutáneas, elaborada con aceite y jarilla mendocina.",
     "images": [
       {
         "src": "assets/products/pomada.png",
-        "alt": "Frasco de pomada de CBD y jarilla mendocina"
+        "alt": "Frasco de pomada con jarilla mendocina"
       }
     ],
-    "caption": "Pomada de CBD y jarilla",
+    "caption": "Pomada de jarilla",
     "variantGroupLabel": "Presentación",
     "variants": [
       {
