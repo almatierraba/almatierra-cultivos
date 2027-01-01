@@ -148,6 +148,17 @@ a { color: inherit; }
   background: transparent;
   cursor: pointer;
 }
+.language-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  font: 500 12px var(--mono);
+  cursor: pointer;
+}
+.language-button:hover { background: var(--warm-gray); }
 
 .icon-button:hover, .menu-button:hover { background: var(--warm-gray); }
 .menu-button { display: none; border-radius: var(--radius); }
