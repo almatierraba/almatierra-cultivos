@@ -149,6 +149,10 @@ a { color: inherit; }
   cursor: pointer;
 }
 .language-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   min-width: 44px;
   min-height: 44px;
   padding: 0 10px;
@@ -158,6 +162,8 @@ a { color: inherit; }
   font: 500 12px var(--mono);
   cursor: pointer;
 }
+.language-flag { font: 16px/1 var(--body); }
+.language-code { font: 500 11px/1 var(--mono); }
 .language-button:hover { background: var(--warm-gray); }
 
 .icon-button:hover, .menu-button:hover { background: var(--warm-gray); }

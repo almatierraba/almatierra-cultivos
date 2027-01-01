@@ -25,8 +25,9 @@
     document.querySelector('meta[name="description"]').content = language === 'en'
       ? 'Wellness, growing and accessories catalog from Almatierra Cultivos.'
       : 'Catálogo de bienestar, cultivo y parafernalia de Almatierra Cultivos.';
-    languageButton.textContent = language === 'es' ? 'EN' : 'ES';
-    languageButton.setAttribute('aria-label', language === 'es' ? 'Switch website language to English' : 'Cambiar el idioma del sitio a español');
+    languageButton.querySelector('.language-code').textContent = language.toUpperCase();
+    languageButton.querySelector('.language-flag').textContent = language === 'es' ? '🇦🇷' : '🇬🇧';
+    languageButton.setAttribute('aria-label', language === 'es' ? 'Cambiar el idioma del sitio a inglés' : 'Switch website language to Spanish');
     if (language === 'es') return;
     Object.entries(english.static).forEach(([selector, value]) => {
       document.querySelectorAll(selector).forEach((element) => {
