@@ -492,9 +492,20 @@
   const applyFilters = () => {
     const query = normalizeSearch(search.value.trim());
     let visible = 0;
+    const englishWellnessProducts = new Set([
+      'oleo-estandar-cbd',
+      'oleo-concentrado-cbd',
+      'oleo-extra-concentrado-cbd',
+      'melena-de-leon',
+      'molde-ovulos-vaginales',
+      'masoterapia',
+      'pomada',
+    ]);
 
     productCards.forEach((card) => {
-      const matchesCategory = card.dataset.category === activeCategory;
+      const matchesCategory = language === 'en' && activeCategory === 'bienestar'
+        ? englishWellnessProducts.has(card.dataset.productId)
+        : card.dataset.category === activeCategory;
       const matchesSearch = !query || normalizeSearch(card.dataset.search).includes(query);
       const shouldShow = matchesCategory && matchesSearch;
       card.hidden = !shouldShow;
