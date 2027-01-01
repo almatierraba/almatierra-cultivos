@@ -26,7 +26,9 @@
       ? 'Wellness, growing and accessories catalog from Almatierra Cultivos.'
       : 'Catálogo de bienestar, cultivo y parafernalia de Almatierra Cultivos.';
     languageButton.querySelector('.language-code').textContent = language.toUpperCase();
-    languageButton.querySelector('.language-flag').textContent = language === 'es' ? '🇦🇷' : '🇬🇧';
+    languageButton.querySelector('.language-flag').src = language === 'es'
+      ? 'assets/flags/flag-argentina.webp'
+      : 'assets/flags/flag-union-jack.jpg';
     languageButton.setAttribute('aria-label', language === 'es' ? 'Cambiar el idioma del sitio a inglés' : 'Switch website language to Spanish');
     if (language === 'es') return;
     Object.entries(english.static).forEach(([selector, value]) => {
