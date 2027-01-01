@@ -735,15 +735,18 @@ h1 {
 .social-icons { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .social-icon {
   display: grid;
-  width: 40px;
-  height: 40px;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  max-width: 32px;
   place-items: center;
   border: 1px solid #777;
   border-radius: 50%;
   color: var(--paper);
 }
 .social-icon[href]:hover { border-color: var(--brand); background: var(--brand); }
-.social-icon svg { width: 20px; height: 20px; fill: currentColor; }
+.social-icon svg { display: block; width: 16px; height: 16px; max-width: 16px; max-height: 16px; fill: currentColor; }
 .footer-meta { margin: var(--space-6) 0 0; padding-top: var(--space-4); border-top: 1px solid #777; font-family: var(--mono); font-size: 11px; }
 
 .cart-dialog {
