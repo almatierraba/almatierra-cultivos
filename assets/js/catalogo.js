@@ -1,5 +1,72 @@
 (async () => {
   const CART_STORAGE_KEY = 'almatierra-cart-v1';
+  const english = window.almatierraEnglish;
+  let language = window.localStorage.getItem('almatierra-language') === 'en' ? 'en' : 'es';
+  const languageButton = document.querySelector('#language-toggle');
+  const localizeProduct = (product, key) => {
+    if (language !== 'en') return product[key];
+    const translated = english.products[product.id];
+    if (!translated) return product[key];
+    if (key === 'name') return translated[0];
+    if (key === 'type') return translated[1];
+    if (key === 'description') return translated[2];
+    if (key === 'categoryLabel') return english.categories[product.category] || product.categoryLabel;
+    if (key === 'tagline') return product.taglineEn || product.tagline;
+    if (key === 'includes') return product.includesEn || product.includes;
+    return product[key];
+  };
+  const localizeVariantLabel = (label) => language === 'en'
+    ? label.replace('Frasco circular', 'Round jar').replace('Frasco', 'Jar').replace('Unidad', 'Item').replace('hora', 'hour').replace('Perla', 'Pearl').replace('Amanecer', 'Sunrise').replace('Zafiro', 'Sapphire')
+    : label;
+
+  const applyStaticLanguage = () => {
+    document.documentElement.lang = language;
+    document.title = language === 'en' ? 'Almatierra Cultivos — Catalog' : 'Almatierra Cultivos — Catálogo';
+    document.querySelector('meta[name="description"]').content = language === 'en'
+      ? 'Wellness, growing and accessories catalog from Almatierra Cultivos.'
+      : 'Catálogo de bienestar, cultivo y parafernalia de Almatierra Cultivos.';
+    languageButton.textContent = language === 'es' ? 'EN' : 'ES';
+    languageButton.setAttribute('aria-label', language === 'es' ? 'Switch website language to English' : 'Cambiar el idioma del sitio a español');
+    if (language === 'es') return;
+    Object.entries(english.static).forEach(([selector, value]) => {
+      document.querySelectorAll(selector).forEach((element) => {
+        if (element.matches('#product-search')) element.placeholder = value;
+        else if (element.matches('input#contact-name, textarea#contact-message, input#buyer-name, input#buyer-locality, textarea#buyer-comments')) {
+          const label = document.querySelector(`label[for="${element.id}"]`);
+          if (label) label.innerHTML = value.replace(' *', ' <span aria-hidden="true">*</span>');
+        } else if (element.matches('button, a, [role="group"], nav, aside, ul')) {
+          if (element.matches('a') && !element.querySelector('svg')) element.textContent = value;
+          else if (element.matches('button') && !element.querySelector('svg')) element.textContent = value;
+          else element.setAttribute('aria-label', value);
+        } else element.textContent = value;
+      });
+    });
+    document.querySelectorAll('.social-icon').forEach((link) => {
+      const platform = link.href.includes('youtube') ? 'YouTube' : link.href.includes('instagram') ? 'Instagram' : 'Facebook';
+      link.setAttribute('aria-label', `Visit Almatierra on ${platform}`);
+    });
+    document.querySelectorAll('.cart-close-icon').forEach((button) => button.setAttribute('aria-label', button.classList.contains('product-dialog-close') ? 'Close product details' : 'Close inquiry list'));
+    const productCartButton = document.querySelector('#product-dialog-cart span');
+    if (productCartButton) productCartButton.textContent = 'View inquiry list';
+    document.querySelectorAll('#manifesto-text p').forEach((paragraph, index) => {
+      if (english.manifesto[index]) paragraph.innerHTML = english.manifesto[index];
+    });
+    const labels = {
+      quotePrice: 'To be confirmed', quoteNote: 'The price will be confirmed on WhatsApp when you place your order.',
+      quoteCapReached: 'Maximum 1 item for products with a price to be confirmed',
+      variantGroupFallback: 'Size', emptyCart: 'Your inquiry list is empty.'
+    };
+    Object.assign(config.labels, labels);
+    Object.assign(config.order, {
+      title: 'Order for Almatierra Cultivos', buyerHeading: 'BUYER DETAILS', itemsHeading: 'ORDER',
+      quoteHeading: 'PRICE TO BE CONFIRMED', commentsHeading: 'COMMENTS',
+      inquiryTitle: 'Inquiry for Almatierra Cultivos', inquiryHeading: 'MESSAGE'
+    });
+  };
+  languageButton.addEventListener('click', () => {
+    window.localStorage.setItem('almatierra-language', language === 'es' ? 'en' : 'es');
+    window.location.reload();
+  });
 
   const productGrid = document.querySelector('#product-grid');
   const productTemplate = document.querySelector('#product-card-template');
@@ -33,6 +100,7 @@
   const labels = config.labels;
   const orderCopy = config.order;
   const sellerWhatsApp = config.whatsapp;
+  applyStaticLanguage();
 
   const formatCurrency = (value) => new Intl.NumberFormat(config.currency.locale, {
     style: 'currency',
@@ -48,8 +116,8 @@
       variantItems.set(itemId, {
         id: itemId,
         productId: product.id,
-        productName: product.name,
-        variantLabel: variant.label,
+        productName: localizeProduct(product, 'name'),
+        variantLabel: localizeVariantLabel(variant.label),
         unitPrice: variant.price ?? null,
         availability: product.availability?.label || null,
       });
@@ -109,9 +177,9 @@
     const row = variantRowTemplate.content.firstElementChild.cloneNode(true);
     const control = row.querySelector('.variant-control');
     control.dataset.itemId = itemId;
-    control.querySelector('.variant-decrease').setAttribute('aria-label', `Quitar una unidad de ${productName}, ${variantLabel}`);
-    control.querySelector('.variant-quantity').setAttribute('aria-label', `Cantidad de ${productName}, ${variantLabel}`);
-    control.querySelector('.variant-increase').setAttribute('aria-label', `Agregar ${productName}, ${variantLabel}`);
+    control.querySelector('.variant-decrease').setAttribute('aria-label', language === 'en' ? `Remove one ${productName}, ${variantLabel}` : `Quitar una unidad de ${productName}, ${variantLabel}`);
+    control.querySelector('.variant-quantity').setAttribute('aria-label', language === 'en' ? `Quantity of ${productName}, ${variantLabel}` : `Cantidad de ${productName}, ${variantLabel}`);
+    control.querySelector('.variant-increase').setAttribute('aria-label', language === 'en' ? `Add ${productName}, ${variantLabel}` : `Agregar ${productName}, ${variantLabel}`);
     return control;
   };
 
@@ -126,7 +194,7 @@
     const increase = row.querySelector('.variant-increase');
 
     control.dataset.itemId = itemId;
-    label.textContent = variant.label;
+    label.textContent = localizeVariantLabel(variant.label);
 
     if (variant.price == null) {
       price.textContent = labels.quotePrice;
@@ -142,9 +210,11 @@
       price.textContent = formatCurrency(variant.price);
     }
 
-    decrease.setAttribute('aria-label', `Quitar ${product.name}, ${variant.label}`);
-    quantity.setAttribute('aria-label', `Cantidad de ${product.name}, ${variant.label}`);
-    increase.setAttribute('aria-label', `Agregar ${product.name}, ${variant.label}`);
+    const productName = localizeProduct(product, 'name');
+    const variantLabel = localizeVariantLabel(variant.label);
+    decrease.setAttribute('aria-label', language === 'en' ? `Remove ${productName}, ${variantLabel}` : `Quitar ${productName}, ${variantLabel}`);
+    quantity.setAttribute('aria-label', language === 'en' ? `Quantity of ${productName}, ${variantLabel}` : `Cantidad de ${productName}, ${variantLabel}`);
+    increase.setAttribute('aria-label', language === 'en' ? `Add ${productName}, ${variantLabel}` : `Agregar ${productName}, ${variantLabel}`);
     return row;
   };
 
@@ -234,35 +304,35 @@
     /* La descripción ya no vive en la tarjeta: sin esto la búsqueda se
        degrada en silencio al dejar de matchear contra textContent. */
     card.dataset.search = [
-      product.name,
+      localizeProduct(product, 'name'),
       product.searchTerms,
       product.tagline,
-      product.description,
+      localizeProduct(product, 'description'),
       product.brand,
-      product.categoryLabel,
-      product.type,
+      localizeProduct(product, 'categoryLabel'),
+      localizeProduct(product, 'type'),
       product.availability?.label,
       product.availability?.detail,
     ].filter(Boolean).join(' ');
 
     const image = buildProductImage(cover);
     media.insertBefore(image, media.lastElementChild);
-    media.querySelector('figcaption').textContent = product.caption || product.name;
+    media.querySelector('figcaption').textContent = language === 'en' ? localizeProduct(product, 'name') : (product.caption || product.name);
 
     card.querySelector('.product-meta').textContent = product.brand
-      ? `${product.categoryLabel} / ${product.brand}`
-      : `${product.categoryLabel} / ${product.type}`;
-    card.querySelector('.product-name').textContent = product.name;
+      ? `${localizeProduct(product, 'categoryLabel')} / ${product.brand}`
+      : `${localizeProduct(product, 'categoryLabel')} / ${localizeProduct(product, 'type')}`;
+    card.querySelector('.product-name').textContent = localizeProduct(product, 'name');
 
     const availability = card.querySelector('.product-availability');
     availability.textContent = product.availability?.label || '';
     availability.title = product.availability?.detail || '';
     availability.hidden = !product.availability;
 
-    open.setAttribute('aria-label', `Ver detalle de ${product.name}`);
+    open.setAttribute('aria-label', language === 'en' ? `View details for ${localizeProduct(product, 'name')}` : `Ver detalle de ${localizeProduct(product, 'name')}`);
     open.dataset.productId = product.id;
 
-    variants.setAttribute('aria-label', `${product.variantGroupLabel || labels.variantGroupFallback} de ${product.name}`);
+    variants.setAttribute('aria-label', `${language === 'en' ? 'Size of' : `${product.variantGroupLabel || labels.variantGroupFallback} de`} ${localizeProduct(product, 'name')}`);
     product.variants.forEach((variant) => variants.append(buildVariantRow(product, variant)));
 
     productGrid.append(card);
@@ -276,16 +346,18 @@
   const categories = [];
   products.forEach((product) => {
     if (!categories.some((entry) => entry.id === product.category)) {
-      categories.push({ id: product.category, label: product.categoryLabel });
+      categories.push({ id: product.category, label: localizeProduct(product, 'categoryLabel') });
     }
   });
+  const categoryOrder = ['bienestar', 'combos-oportunidades', 'cosas-ricas', 'parafernalia', 'vaporizadores'];
+  categories.sort((a, b) => categoryOrder.indexOf(a.id) - categoryOrder.indexOf(b.id));
 
-  categories.forEach((category, index) => {
+  categories.forEach((category) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'category-button';
     button.dataset.filter = category.id;
-    button.setAttribute('aria-pressed', String(index === 0));
+    button.setAttribute('aria-pressed', String(category.id === 'bienestar'));
     button.textContent = category.label;
     categoriesGroup.append(button);
   });
@@ -335,7 +407,9 @@
   const productDialogCart = document.querySelector('#product-dialog-cart');
   const productGallery = document.querySelector('#product-gallery');
 
-  let activeCategory = categories[0]?.id;
+  let activeCategory = categories.some((category) => category.id === 'bienestar')
+    ? 'bienestar'
+    : categories[0]?.id;
   let statusTimer;
   let galleryObserver;
 
@@ -366,7 +440,7 @@
     }
 
     productMeta.textContent = cartItem.unitPrice == null
-      ? `${cartItem.quantity} ${cartItem.quantity === 1 ? 'unidad' : 'unidades'} · ${labels.quotePrice}`
+      ? `${cartItem.quantity} ${language === 'en' ? (cartItem.quantity === 1 ? 'item' : 'items') : (cartItem.quantity === 1 ? 'unidad' : 'unidades')} · ${labels.quotePrice}`
       : `${cartItem.quantity} × ${formatCurrency(cartItem.unitPrice)} · ${formatCurrency(cartItem.unitPrice * cartItem.quantity)}`;
 
     copy.append(productName, productMeta);
@@ -382,14 +456,14 @@
     const count = getTotalUnits();
 
     cartCount.textContent = String(count);
-    cartButton.setAttribute('aria-label', `Abrir lista de consulta; ${count} ${count === 1 ? 'unidad' : 'unidades'}`);
+    cartButton.setAttribute('aria-label', language === 'en' ? `Open inquiry list; ${count} ${count === 1 ? 'item' : 'items'}` : `Abrir lista de consulta; ${count} ${count === 1 ? 'unidad' : 'unidades'}`);
     cartSummary.textContent = count === 0
       ? labels.emptyCart
-      : `${count} ${count === 1 ? 'unidad agregada' : 'unidades agregadas'} al carrito.`;
+      : language === 'en' ? `${count} ${count === 1 ? 'item' : 'items'} added to your inquiry list.` : `${count} ${count === 1 ? 'unidad agregada' : 'unidades agregadas'} al carrito.`;
 
     cartFab.hidden = count === 0;
     cartFabCount.textContent = String(count);
-    cartFab.setAttribute('aria-label', `Abrir el carrito; ${count} ${count === 1 ? 'unidad' : 'unidades'}`);
+    cartFab.setAttribute('aria-label', language === 'en' ? `Open inquiry list; ${count} ${count === 1 ? 'item' : 'items'}` : `Abrir el carrito; ${count} ${count === 1 ? 'unidad' : 'unidades'}`);
     document.body.classList.toggle('has-cart-fab', count > 0);
 
     cartClearRow.hidden = count === 0;
@@ -403,8 +477,8 @@
        devolverles el estado. */
     cartItems.forEach((item) => updateVariantControl(item.id));
 
-    cartTotal.textContent = `${pricedUnits} ${pricedUnits === 1 ? 'unidad' : 'unidades'} · Total: ${formatCurrency(getTotalPrice())}`;
-    cartQuoteTotal.textContent = `${quoteUnits} ${quoteUnits === 1 ? 'unidad' : 'unidades'} sin precio. ${labels.quoteNote}`;
+    cartTotal.textContent = language === 'en' ? `${pricedUnits} ${pricedUnits === 1 ? 'item' : 'items'} · Total: ${formatCurrency(getTotalPrice())}` : `${pricedUnits} ${pricedUnits === 1 ? 'unidad' : 'unidades'} · Total: ${formatCurrency(getTotalPrice())}`;
+    cartQuoteTotal.textContent = language === 'en' ? `${quoteUnits} ${quoteUnits === 1 ? 'item' : 'items'} without a listed price. ${labels.quoteNote}` : `${quoteUnits} ${quoteUnits === 1 ? 'unidad' : 'unidades'} sin precio. ${labels.quoteNote}`;
 
     whatsappSubmit.disabled = count === 0;
     writeStoredCart();
@@ -421,10 +495,12 @@
       const matchesSearch = !query || normalizeSearch(card.dataset.search).includes(query);
       const shouldShow = matchesCategory && matchesSearch;
       card.hidden = !shouldShow;
+      card.style.display = shouldShow ? '' : 'none';
       if (shouldShow) visible += 1;
     });
+    productGrid.dataset.activeCategory = activeCategory || '';
 
-    resultCount.textContent = `${visible} ${visible === 1 ? 'resultado' : 'resultados'}`;
+    resultCount.textContent = language === 'en' ? `${visible} ${visible === 1 ? 'result' : 'results'}` : `${visible} ${visible === 1 ? 'resultado' : 'resultados'}`;
     emptyState.hidden = visible !== 0;
   };
 
@@ -460,7 +536,7 @@
     track.tabIndex = 0;
     track.setAttribute('role', 'group');
     track.setAttribute('aria-roledescription', 'carrusel');
-    track.setAttribute('aria-label', `Imágenes de ${product.name}`);
+    track.setAttribute('aria-label', language === 'en' ? `Images of ${localizeProduct(product, 'name')}` : `Imágenes de ${product.name}`);
 
     images.forEach((image, index) => {
       const slide = document.createElement('li');
@@ -480,12 +556,12 @@
 
     previous.type = 'button';
     previous.className = 'gallery-button';
-    previous.setAttribute('aria-label', 'Imagen anterior');
+    previous.setAttribute('aria-label', language === 'en' ? 'Previous image' : 'Imagen anterior');
     previous.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     next.type = 'button';
     next.className = 'gallery-button';
-    next.setAttribute('aria-label', 'Imagen siguiente');
+    next.setAttribute('aria-label', language === 'en' ? 'Next image' : 'Imagen siguiente');
     next.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     counter.className = 'gallery-counter';
@@ -499,7 +575,7 @@
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'gallery-dot';
-        dot.setAttribute('aria-label', `Ver imagen ${index + 1} de ${images.length}`);
+        dot.setAttribute('aria-label', language === 'en' ? `View image ${index + 1} of ${images.length}` : `Ver imagen ${index + 1} de ${images.length}`);
         dot.addEventListener('click', () => {
           track.children[index].scrollIntoView({
             behavior: prefersReducedMotion() ? 'auto' : 'smooth',
@@ -559,13 +635,13 @@
     if (!product) return;
 
     productDialogEyebrow.textContent = product.brand
-      ? `${product.categoryLabel} / ${product.brand}`
-      : `${product.categoryLabel} / ${product.type}`;
-    productDialogTitle.textContent = product.name;
+      ? `${localizeProduct(product, 'categoryLabel')} / ${product.brand}`
+      : `${localizeProduct(product, 'categoryLabel')} / ${localizeProduct(product, 'type')}`;
+    productDialogTitle.textContent = localizeProduct(product, 'name');
 
-    productDialogTagline.textContent = product.tagline || '';
+    productDialogTagline.textContent = localizeProduct(product, 'tagline') || '';
     productDialogTagline.hidden = !product.tagline;
-    productDialogDescription.textContent = product.description;
+    productDialogDescription.textContent = localizeProduct(product, 'description');
 
     productDialogSpecs.replaceChildren(...(product.specs || []).map((spec) => {
       const item = document.createElement('li');
@@ -578,7 +654,7 @@
     }));
     productDialogSpecs.hidden = !(product.specs || []).length;
 
-    fillList(productDialogIncludes, product.includes, productDialogIncludesGroup);
+    fillList(productDialogIncludes, localizeProduct(product, 'includes'), productDialogIncludesGroup);
     fillList(productDialogNotes, product.notes);
 
     productDialogAvailability.textContent = product.availability?.detail || '';
@@ -681,7 +757,9 @@
       const itemId = increase.closest('.variant-control').dataset.itemId;
       const item = variantItems.get(itemId);
       adjustItem(itemId, 1);
-      status.textContent = `${item.productName}, ${item.variantLabel}, se agregó al carrito.`;
+      status.textContent = language === 'en'
+        ? `${item.productName}, ${item.variantLabel}, added to your inquiry list.`
+        : `${item.productName}, ${item.variantLabel}, se agregó al carrito.`;
       status.classList.add('is-visible');
       clearTimeout(statusTimer);
       statusTimer = setTimeout(() => status.classList.remove('is-visible'), 2600);
@@ -726,7 +804,9 @@
   const setManifestoExpanded = (expanded) => {
     manifestoSection.classList.toggle('is-expanded', expanded);
     manifestoToggle.setAttribute('aria-expanded', String(expanded));
-    manifestoToggle.textContent = expanded ? 'Contraer el manifiesto' : 'Leer el manifiesto completo';
+    manifestoToggle.textContent = language === 'en'
+      ? (expanded ? 'Collapse the manifesto' : 'Read the full manifesto')
+      : (expanded ? 'Contraer el manifiesto' : 'Leer el manifiesto completo');
   };
 
   manifestoToggle.addEventListener('click', () => {
