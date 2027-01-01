@@ -705,6 +705,8 @@ h1 {
 }
 .contact-copy h2 { font-size: clamp(2.5rem, 5vw, 4.8rem); text-transform: uppercase; }
 .contact-copy p { max-width: 520px; color: var(--muted); }
+.social-icons-contact .social-icon { border-color: var(--ink); color: var(--ink); }
+.social-icons-contact .social-icon[href]:hover { color: #fff; }
 .contact-form { display: grid; gap: var(--space-4); }
 .contact-submit { justify-self: start; }
 .icon-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
@@ -728,7 +730,20 @@ h1 {
   text-transform: uppercase;
 }
 
+.footer-info { display: grid; align-content: start; gap: var(--space-4); }
 .footer-copy { max-width: 700px; margin: 0; color: #d8d8d3; }
+.social-icons { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.social-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #777;
+  border-radius: 50%;
+  color: var(--paper);
+}
+.social-icon[href]:hover { border-color: var(--brand); background: var(--brand); }
+.social-icon svg { width: 20px; height: 20px; fill: currentColor; }
 .footer-meta { margin: var(--space-6) 0 0; padding-top: var(--space-4); border-top: 1px solid #777; font-family: var(--mono); font-size: 11px; }
 
 .cart-dialog {
