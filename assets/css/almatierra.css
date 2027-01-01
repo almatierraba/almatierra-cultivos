@@ -705,6 +705,8 @@ h1 {
 }
 .contact-copy h2 { font-size: clamp(2.5rem, 5vw, 4.8rem); text-transform: uppercase; }
 .contact-copy p { max-width: 520px; color: var(--muted); }
+.social-icons-contact .social-icon { border-color: var(--ink); color: var(--ink); }
+.social-icons-contact .social-icon[href]:hover { color: #fff; }
 .contact-form { display: grid; gap: var(--space-4); }
 .contact-submit { justify-self: start; }
 .icon-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
