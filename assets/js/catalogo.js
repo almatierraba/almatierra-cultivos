@@ -374,7 +374,7 @@
   const productCards = [...document.querySelectorAll('.product-card')];
   const searchForm = document.querySelector('.search-form');
   const search = document.querySelector('#product-search');
-  const cartButton = document.querySelector('.icon-button[aria-label^="Abrir lista de consulta"]');
+  const cartButton = document.querySelector('.site-header .icon-button');
   const cartCount = document.querySelector('.cart-count');
   const cartDialog = document.querySelector('#cart-dialog');
   const cartSummary = document.querySelector('#cart-summary');
